@@ -1,0 +1,145 @@
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(to right, #a1c4fd, #c2e9fb);
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.game {
+  display: flex;
+  flex-direction: row;
+  gap: 50px;
+}
+
+.game-board {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: #ffffffaa;
+  /* alb semi-transparent */
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.board-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.board-row {
+  display: flex;
+}
+
+.square {
+  width: 80px;
+  height: 80px;
+  background: linear-gradient(145deg, #f0f0f0, #d9d9d9);
+  border: 2px solid #555;
+  border-radius: 15px;
+  font-size: 2rem;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 5px;
+  box-shadow: 3px 3px 5px rgba(0, 0, 0, 0.2);
+  transition:
+    transform 0.2s,
+    background 0.2s;
+}
+
+.square:hover {
+  transform: scale(1.1);
+  background: linear-gradient(145deg, #e0e0e0, #c9c9c9);
+}
+
+.square:focus {
+  outline: none;
+}
+
+.square.X {
+  color: green;
+}
+
+.square.O {
+  color: hotpink;
+}
+
+/* Next player / winner message */
+
+.next-player {
+  font-size: 1.5rem;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.winner-message {
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin-bottom: 20px;
+  line-height: 1.6;
+}
+
+.winner {
+  color: #28a745;
+}
+
+.loser {
+  color: #e83e8c;
+}
+
+/* Move list to the right */
+
+.game-info {
+  margin-left: 50px;
+}
+
+.move-item {
+  margin-bottom: 8px;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* Simple lose animation */
+
+@keyframes shake {
+  0% {
+    transform: translate(0px, 0px);
+  }
+  25% {
+    transform: translate(-5px, 0px);
+  }
+  50% {
+    transform: translate(5px, 0px);
+  }
+  75% {
+    transform: translate(-5px, 0px);
+  }
+  100% {
+    transform: translate(0px, 0px);
+  }
+}
+
+.winner {
+  display: inline-block;
+  animation: shake 0.5s ease-in-out infinite;
+}
+
+.page-title {
+  text-align: center;
+  font-size: 2.8rem;
+  font-weight: bold;
+  margin-bottom: 25px;
+  color: #2c3e50;
+  text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.3);
+  letter-spacing: 1px;
+}
